@@ -31,11 +31,19 @@ enum Mode {
   Dark = "dark",
 }
 
+type CompanyFields = {
+  id: number,
+  Label: string,
+  Value: string, 
+}
+
 export type InvoiceData = {
   companyLogo?: string
   companySignature?: string
+  companyFields?: CompanyFields[]
   billedBy: PersonInfo
   billedTo: PersonInfo
+  ClientFields?: CompanyFields[]
   currency: string
   mode:Mode,
   AccentColor: string

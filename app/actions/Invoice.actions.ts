@@ -3,7 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { dbConnect } from "../db/dbConnect";
 import Invoice from "../db/schemas/Invoice.model";
 import User from "../db/schemas/user.model";
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
 
 export interface InvoiceData {
     InvoiceNumber: string,

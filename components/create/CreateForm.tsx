@@ -33,6 +33,7 @@ import { Trash2 } from "lucide-react"
 import { EditItemDialog } from "./EditItemDialog"
 import { CreateSignatureSidebar } from "./createSignatureSidebar"
 import { SaveLogoSidebar } from "./saveLogoSidebar"
+import { id } from "date-fns/locale"
 
 type Photo = {
     _id:string,
@@ -71,7 +72,23 @@ useEffect(() => {
   }
   
   const currencies = ["USD", "EUR", "GBP", "INR", "CAD", "AUD", "JPY", "CHF", "CNY", "NZD", "SGD", "HKD", "SEK", "NOK", "DKK", "MXN", "BRL", "ZAR", "RUB", "TRY", "KRW", "IDR", "MYR", "PHP", "THB", "SAR", "AED", "PLN"];
-  
+
+  const addField = () => {
+    const newField = {id: Date.now(),Label: "", Value: ""};
+    setinvoiceData({
+      ...invoiceData,
+      companyFields:[...(invoiceData.companyFields || []),newField]
+    })
+  }
+
+const removeField = (id: number) => {
+  setinvoiceData({
+    ...invoiceData,
+    companyFields: (invoiceData.companyFields || []).filter(f => f.id !== id),
+  });
+};
+
+
   return (
     <Accordion
       type="single"
@@ -134,6 +151,38 @@ useEffect(() => {
                       }}
                       className="resize-none rounded-lg"
                     />
+                  </Field>
+
+                  <Field>
+                         {(invoiceData.companyFields || []).map((field) => (
+                          <div key={field.id} className="flex items-center gap-4 justify-center">
+                            <div className="w-full flex flex-col gap-3">
+                              <FieldLabel>Label</FieldLabel>
+                              <Input placeholder="Label"/>
+                            </div>
+                            <div className="w-full flex flex-col gap-3">
+                              <FieldLabel>Value</FieldLabel>
+                              <Input placeholder="Value"/>
+                            </div>
+                            <div className="mt-7 w-fit flex flex-col gap-3">
+                              
+                              <Button type="button" onClick={()=>{
+                                removeField(field.id)
+                              }}><Trash2/></Button>
+                            </div>
+                          </div>
+                        ))}
+
+                  </Field>
+
+                  <Field>
+                    <FieldLabel>
+                      Company Fields
+                    </FieldLabel>
+                    <Button variant={'outline'} type="button" onClick={()=>{
+                      addField()
+                    }}>Add new Field</Button>
+
                   </Field>
                 </FieldSet>
               </FieldGroup>
